@@ -1,25 +1,42 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import ItemForm from "./components/ItemForm";
+import ItemList from "./components/ItemList";
 
-function App() {
+export default function App() {
+  const [items, setItems] = useState([]);
+  const [showForm, setShowForm] = useState(false);
+
+  function handleAddItem(item) {
+    setItems((prevItems) => {
+      const updatedItems = [item, ...prevItems];
+      console.log(updatedItems);
+      return updatedItems;
+    });
+    setShowForm(false);
+  }
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div className="app">
+      <div className="post-button-wrapper">
+        <button
+          className="post-button"
+          onClick={() => {
+            showForm === true ? setShowForm(false) : setShowForm(true);
+          }}
         >
-          Learn React
-        </a>
-      </header>
+          Post Item
+        </button>
+      </div>
+
+      <h1>🎓SchoolEm Mini Marketplace</h1>
+      {showForm && (
+        <ItemForm
+          onAddItem={handleAddItem}
+          onClose={() => setShowForm(false)}
+        />
+      )}
+      <div className="item-list-wrapper">
+        <ItemList items={items}></ItemList>
+      </div>
     </div>
   );
 }
-
-export default App;
